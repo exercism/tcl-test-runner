@@ -1,0 +1,20 @@
+#!/usr/bin/env tclsh
+package require tcltest
+namespace import ::tcltest::*
+source ../testHelpers.tcl
+
+source "task-ids.tcl"
+
+test task-ids-1 "expected minutes in oven" -body {
+    expectedMinutesInOven
+} -returnCodes ok -result 40
+
+test task-ids-2.1 "remaining minutes in oven for one case" -body {
+    remainingMinutesInOven 30
+} -returnCodes ok -result 10
+
+test task-ids-2.2 "remaining minutes in oven when done" -body {
+    remainingMinutesInOven 40
+} -returnCodes ok -result 0
+
+cleanupTests

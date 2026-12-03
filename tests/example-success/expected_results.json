@@ -1,5 +1,5 @@
 {
-    "version" : 2,
+    "version" : 3,
     "status" : "pass",
     "test-exit-status" : 0,
     "test-environment" : {
@@ -11,54 +11,63 @@
         "status" : "pass",
         "output" : null,
         "message" : null,
-        "test_code" : "# code:\n    isLeapYear 2015\n# using boolean matching\n# expected value: false"
+        "test_code" : "# code:\n    isLeapYear 2015\n# using boolean matching\n# expected value: false",
+        "task_id" : 1
     },{
         "name" : "leap-2",
         "status" : "pass",
         "output" : null,
         "message" : null,
-        "test_code" : "# code:\n    isLeapYear 1970\n# using boolean matching\n# expected value: false"
+        "test_code" : "# code:\n    isLeapYear 1970\n# using boolean matching\n# expected value: false",
+        "task_id" : 2
     },{
         "name" : "leap-3",
         "status" : "pass",
         "output" : null,
         "message" : null,
-        "test_code" : "# code:\n    isLeapYear 1996\n# using boolean matching\n# expected value: true"
+        "test_code" : "# code:\n    isLeapYear 1996\n# using boolean matching\n# expected value: true",
+        "task_id" : 3
     },{
         "name" : "leap-4",
         "status" : "pass",
         "output" : null,
         "message" : null,
-        "test_code" : "# code:\n    isLeapYear 1960\n# using boolean matching\n# expected value: true"
+        "test_code" : "# code:\n    isLeapYear 1960\n# using boolean matching\n# expected value: true",
+        "task_id" : 4
     },{
         "name" : "leap-5",
         "status" : "pass",
         "output" : null,
         "message" : null,
-        "test_code" : "# code:\n    isLeapYear 2100\n# using boolean matching\n# expected value: false"
+        "test_code" : "# code:\n    isLeapYear 2100\n# using boolean matching\n# expected value: false",
+        "task_id" : 5
     },{
         "name" : "leap-6",
         "status" : "pass",
         "output" : null,
         "message" : null,
-        "test_code" : "# code:\n    isLeapYear 1900\n# using boolean matching\n# expected value: false"
+        "test_code" : "# code:\n    isLeapYear 1900\n# using boolean matching\n# expected value: false",
+        "task_id" : 6
     },{
         "name" : "leap-7",
         "status" : "pass",
         "output" : null,
         "message" : null,
-        "test_code" : "# code:\n    isLeapYear 2000\n# using boolean matching\n# expected value: true"
+        "test_code" : "# code:\n    isLeapYear 2000\n# using boolean matching\n# expected value: true",
+        "task_id" : 7
     },{
         "name" : "leap-8",
         "status" : "pass",
         "output" : null,
         "message" : null,
-        "test_code" : "# code:\n    isLeapYear 2400\n# using boolean matching\n# expected value: true"
+        "test_code" : "# code:\n    isLeapYear 2400\n# using boolean matching\n# expected value: true",
+        "task_id" : 8
     },{
         "name" : "leap-9",
         "status" : "pass",
         "output" : null,
         "message" : null,
-        "test_code" : "# code:\n    isLeapYear 1800\n# using boolean matching\n# expected value: false"
+        "test_code" : "# code:\n    isLeapYear 1800\n# using boolean matching\n# expected value: false",
+        "task_id" : 9
     }]
 }

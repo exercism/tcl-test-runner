@@ -13,9 +13,9 @@
 
 # Output:
 # Writes the test results to a results.json file in the passed-in output directory.
-# The test results are formatted according to the specifications at https://github.com/exercism/docs/blob/main/building/tooling/test-runners/interface.md
+# The test results are formatted according to the specifications at https://exercism.org/docs/building/tooling/test-runners/interface
 
-set SPEC_VERSION 2
+set SPEC_VERSION 3
 
 package require Tcl 9.0
 package require json::write
@@ -171,7 +171,10 @@ proc getTestBodies {testsFile} {
                 append testInfo "\n# expected status: $rc"
             }
 
-            dict set ::testCode $name $testInfo
+            dict set ::testCode $name test_code $testInfo
+            if {[regexp -- {-(\d+)(?:\.\d+)?$} $name -> taskId]} {
+                dict set ::testCode $name task_id [scan $taskId %d]
+            }
         }
         set ::testCode {}
     }
@@ -217,6 +220,8 @@ proc jsonTestResult {tst} {
     dict for {key val} $tst {
         if {$val eq ""} {
             lappend kv_pairs $key null
+        } elseif {$key eq "task_id"} {
+            lappend kv_pairs $key $val
         } else {
             lappend kv_pairs $key [jString $val]
         }
@@ -254,7 +259,7 @@ proc main {argv} {
     set tests [lmap tst $tests {
         set tstname [dict get $tst name]
         if {[dict exists $testBodies $tstname]} {
-            dict set tst test_code [dict get $testBodies $tstname]
+            set tst [dict merge $tst [dict get $testBodies $tstname]]
         }
         set tst
     }]
