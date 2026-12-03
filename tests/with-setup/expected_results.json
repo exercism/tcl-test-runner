@@ -1,5 +1,5 @@
 {
-    "version" : 2,
+    "version" : 3,
     "status" : "pass",
     "test-exit-status" : 0,
     "test-environment" : {
@@ -11,18 +11,21 @@
         "status" : "pass",
         "output" : null,
         "message" : null,
-        "test_code" : "# code:\n    isLeapYear 2015\n# using boolean matching\n# expected value: false"
+        "test_code" : "# code:\n    isLeapYear 2015\n# using boolean matching\n# expected value: false",
+        "task_id" : 1
     },{
         "name" : "leap-2",
         "status" : "pass",
         "output" : null,
         "message" : null,
-        "test_code" : "# code:\n    set year 2015\n\n    isLeapYear $year\n# using boolean matching\n# expected value: false"
+        "test_code" : "# code:\n    set year 2015\n\n    isLeapYear $year\n# using boolean matching\n# expected value: false",
+        "task_id" : 2
     },{
         "name" : "leap-3",
         "status" : "pass",
         "output" : null,
         "message" : null,
-        "test_code" : "# code:\n    set year 2016\n\n    isLeapYear $year\n# using boolean matching\n# expected value: true"
+        "test_code" : "# code:\n    set year 2016\n\n    isLeapYear $year\n# using boolean matching\n# expected value: true",
+        "task_id" : 3
     }]
 }
