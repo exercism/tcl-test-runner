@@ -15,7 +15,7 @@
 # Writes the test results to a results.json file in the passed-in output directory.
 # The test results are formatted according to the specifications at https://exercism.org/docs/building/tooling/test-runners/interface
 
-set SPEC_VERSION 3
+set TEST_FEATURES {results_per_test task_ids}
 
 package require Tcl 9.0
 package require json::write
@@ -191,7 +191,7 @@ proc getTestBodies {testsFile} {
 # Compose the JSON result.
 proc jsonResult {status tests {message ""} {exitCode 0}} {
     set kv_pairs [list]
-    lappend kv_pairs version $::SPEC_VERSION
+    lappend kv_pairs features [jObject tests [jArray {*}[lmap f $::TEST_FEATURES {jString $f}]]]
     lappend kv_pairs status  [jString $status]
     lappend kv_pairs "test-exit-status" $exitCode
     lappend kv_pairs "test-environment" [jObject tclsh [jString [info patchlevel]]]

@@ -56,7 +56,7 @@ proc exercismResultFilesMatch {expected_file actual_file} {
     set expected [::json::json2dict [readfile $expected_file]]
 
     expr {
-        [dict get $actual version] == [dict get $expected version] &&
+        [dict get $actual features] eq [dict get $expected features] &&
         [dict get $actual status] eq [dict get $expected status] &&
         [dict get $actual tests] eq [dict get $expected tests] &&
         [dict exists $actual "test-environment"] &&
